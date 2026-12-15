@@ -10,7 +10,7 @@ jobs:
       APP_ENV: development
       MODELS_JSON: '[]'
       ADMIN_TOKEN: test-admin-token-0000000000000000000000
-      DATA_DIR: ${{ runner.temp }}/gateway-tests
+      DATA_DIR: ./data/ci-tests
       AUTO_CREATE_SCHEMA: '1'
       ABUSE_DISTRIBUTED: '0'
       REPORT_SCHEDULER_ENABLED: '0'
