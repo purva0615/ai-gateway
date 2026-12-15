@@ -1,0 +1,59 @@
+# Local development only. No cloud credentials or .env injection.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: gateway
+      POSTGRES_USER: gateway
+      POSTGRES_PASSWORD: gateway
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gateway -d gateway"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  gateway:
+    image: ai-gateway:v1-local
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://gateway:gateway@db:5432/gateway
+      REDIS_URL: redis://redis:6379/0
+      DATA_DIR: /app/data
+      MODELS_JSON: '[]'
+      ENABLE_DEMO: '1'
+      AUTO_CREATE_SCHEMA: '0'
+      ABUSE_DISTRIBUTED: '0'
+      SEMANTIC_CACHE: '0'
+      SEMANTIC_CACHE_REUSE: '0'
+      EMBEDDING_FREE_CONFIRMED: '0'
+      REPORT_SCHEDULER_ENABLED: '0'
+      SIMULATE_GROQ_FAILURE: '0'
+    # Explicit local-only override: the production launcher requires TLS and
+    # the host-development launcher binds loopback inside its own namespace.
+    command: ["sh", "-c", "python -m alembic upgrade head && exec python -m uvicorn gateway.main:app --host 0.0.0.0 --port 8000 --no-access-log --no-proxy-headers"]
+    volumes:
+      - gatewaydata:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3).close()"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+volumes:
+  pgdata:
+  gatewaydata:

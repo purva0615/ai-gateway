@@ -1,0 +1,96 @@
+
+[
+  {
+    "id": "tool_001",
+    "category": "tool_calling",
+    "prompt": "Use the calculate_savings tool for a monthly income of 50000 and expenses of 30000.",
+    "expected": {
+      "name": "calculate_savings",
+      "arguments": {
+        "income": 50000,
+        "expenses": 30000
+      }
+    },
+    "grader": "tool_call",
+    "max_tokens": 256,
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "calculate_savings",
+          "description": "Calculate monthly savings from income and expenses.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "income": {
+                "type": "number"
+              },
+              "expenses": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "income",
+              "expenses"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tool_002",
+    "category": "tool_selection",
+    "prompt": "Use the appropriate tool to check the current status of service payment-api.",
+    "expected": {
+      "name": "get_service_status",
+      "arguments": {
+        "service": "payment-api"
+      }
+    },
+    "grader": "tool_call",
+    "max_tokens": 256,
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "get_service_status",
+          "description": "Retrieve the status of a monitored service.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "service": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "service"
+            ]
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "calculate_savings",
+          "description": "Calculate monthly financial savings.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "income": {
+                "type": "number"
+              },
+              "expenses": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "income",
+              "expenses"
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

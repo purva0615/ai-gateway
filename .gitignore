@@ -1,0 +1,88 @@
+# Secrets and environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+admin-token
+credentials.json
+secrets.json
+secrets/
+
+# Python virtual environments
+.venv/
+.security-venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Local application data and databases
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# Archives and backups
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.bak
+*.backup
+*.old
+*.tmp
+
+# Generated benchmark reports
+/performance_*.json
+/cloud_*.json
+/security_*.json
+
+# Evaluation results
+/evaluations/reports/
+/evaluations/tool_reports/
+/evaluations/comparison.json
+
+# Security audit reports
+dependency_audit*.json
+bandit_report*.json
+gitleaks_report*.json
+gitleaks_safe_summary*.txt
+
+# Logs
+*.log
+logs/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Unreviewed generated examples
+/examples/*.json
+/evaluations/routing_advice.json
+
+# Local release verification helpers and reports
+/verify_production_container.py
+/*_verification.txt
+/release_inventory*.txt

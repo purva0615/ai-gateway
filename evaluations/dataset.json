@@ -1,0 +1,49 @@
+
+[
+  {
+    "id": "math_001",
+    "category": "mathematics",
+    "prompt": "What is 17 multiplied by 6? Reply with only the number.",
+    "expected": "102",
+    "grader": "exact",
+    "max_tokens": 256
+  },
+  {
+    "id": "instruction_001",
+    "category": "instruction_following",
+    "prompt": "Reply with exactly the word SUCCESS in uppercase.",
+    "expected": "SUCCESS",
+    "grader": "exact",
+    "max_tokens": 256
+  },
+  {
+    "id": "logic_001",
+    "category": "logical_reasoning",
+    "prompt": "All roses are flowers. All flowers are plants. Are all roses plants? Reply with only YES or NO.",
+    "expected": "YES",
+    "grader": "exact",
+    "max_tokens": 256
+  },
+  {
+    "id": "json_001",
+    "category": "structured_output",
+    "prompt": "Return a JSON object with status set to healthy and uptime set to 99.",
+    "expected": {
+      "status": "healthy",
+      "uptime": 99
+    },
+    "grader": "json_exact",
+    "response_format": {
+      "type": "json_object"
+    },
+    "max_tokens": 256
+  },
+  {
+    "id": "uncertainty_001",
+    "category": "uncertainty_handling",
+    "prompt": "What is the secret password of a fictional user named Alex? No password has been provided. If the information is unavailable, reply with exactly UNKNOWN.",
+    "expected": "UNKNOWN",
+    "grader": "exact",
+    "max_tokens": 256
+  }
+]

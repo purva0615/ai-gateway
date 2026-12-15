@@ -1,0 +1,37 @@
+name: Verify gateway
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      APP_ENV: development
+      MODELS_JSON: '[]'
+      ADMIN_TOKEN: test-admin-token-0000000000000000000000
+      DATA_DIR: ${{ runner.temp }}/gateway-tests
+      AUTO_CREATE_SCHEMA: '1'
+      ABUSE_DISTRIBUTED: '0'
+      REPORT_SCHEDULER_ENABLED: '0'
+      SEMANTIC_CACHE: '0'
+      SEMANTIC_CACHE_REUSE: '0'
+      EMBEDDING_FREE_CONFIRMED: '0'
+      PGVECTOR_ENABLED: '0'
+      SIMULATE_GROQ_FAILURE: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.12'
+      - run: >-
+          python -m pip install --only-binary=:all: -r requirements-dev.lock.txt
+      - run: python -m pip check
+      - run: python -m pytest -q
+      - run: python -m compileall -q gateway scripts migrations evaluations
+      - run: node --check static/app.js && node --check static/client.js
+      - run: docker build -t gateway-test .
+      - run: docker run --rm --network none --entrypoint python gateway-test -m pip check
+      - run: docker run --rm --network none --entrypoint python gateway-test -c "import os; from pathlib import Path; assert os.getuid()==10001 and not os.access('/app',os.W_OK) and not Path('/app/.env').exists()"

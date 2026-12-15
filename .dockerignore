@@ -1,0 +1,42 @@
+
+# Exclude everything by default
+**
+
+# Required application files
+!Dockerfile
+!requirements.txt
+!requirements.lock.txt
+!alembic.ini
+
+# Backend source
+!gateway/
+!gateway/**/*.py
+
+# Database migrations
+!migrations/
+!migrations/**/*.py
+
+# Dashboard assets
+!static/
+!static/**/*.html
+!static/**/*.css
+!static/**/*.js
+
+# Startup launcher
+!scripts/
+!scripts/start.py
+
+# Defense-in-depth exclusions
+**/.env
+**/.env.*
+**/__pycache__/
+**/*.pyc
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.zip
+**/*.bak
+**/*.pem
+**/*.key
+**/admin-token
+**/secrets/
